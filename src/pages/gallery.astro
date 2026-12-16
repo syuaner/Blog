@@ -1,6 +1,6 @@
 ---
-import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 
 interface GalleryItem {
@@ -25,10 +25,11 @@ for (const [fullPath, mod] of Object.entries(modules)) {
 	const extMatch = file.match(/\.([^.]+)$/);
 	const ext = extMatch ? extMatch[1].toLowerCase() : "";
 	const baseName = file.replace(/\.[^.]+$/, "");
-	const caption = baseName
-		.replace(/^\d{4}-\d{2}-\d{2}[-_ ]?/, "")
-		.replace(/_/g, " ")
-		.trim() || baseName;
+	const caption =
+		baseName
+			.replace(/^\d{4}-\d{2}-\d{2}[-_ ]?/, "")
+			.replace(/_/g, " ")
+			.trim() || baseName;
 
 	const item: GalleryItem = {
 		img: mod.default,
