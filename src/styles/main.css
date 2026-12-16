@@ -119,11 +119,12 @@
     @apply cursor-zoom-in
 }
 
-/* 全站固定背景层 */
+/* 全站固定动态视频背景层（2K 首帧图兜底 + 深浅色柔光蒙版） */
 #site-bg {
     position: fixed;
     inset: 0;
     z-index: -1;
+    overflow: hidden;
     pointer-events: none;
     background-color: var(--page-bg);
     background-image: url('/bg.jpg');
@@ -132,16 +133,32 @@
     background-repeat: no-repeat;
 }
 
+#site-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
 #site-bg::after {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1;
     background: linear-gradient(180deg, rgba(240, 247, 255, 0.12) 0%, rgba(232, 243, 255, 0.22) 100%);
     transition: background 0.3s ease;
 }
 
 :root.dark #site-bg::after {
     background: linear-gradient(180deg, rgba(10, 18, 34, 0.56) 0%, rgba(8, 14, 28, 0.68) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #site-bg-video {
+        display: none;
+    }
 }
 
 ::selection {

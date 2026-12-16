@@ -151,7 +151,19 @@ const bannerOffset =
 	<body class=" min-h-screen transition relative z-0 " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
 	>
-		<div id="site-bg" aria-hidden="true"></div>
+		<div id="site-bg" aria-hidden="true">
+			<video
+				id="site-bg-video"
+				autoplay
+				loop
+				muted
+				playsinline
+				preload="auto"
+				poster={url('/bg.jpg')}
+			>
+				<source src={url('/bg.mp4')} type="video/mp4" />
+			</video>
+		</div>
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
 
