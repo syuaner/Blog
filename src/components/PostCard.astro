@@ -51,6 +51,12 @@ const { remarkPluginFrontmatter } = await entry.render();
         before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)]
         before:absolute before:top-[35px] before:left-[18px] before:hidden md:before:block
         ">
+            {entry.data.pinned && (
+                <span class="inline-flex items-center gap-1 align-middle mr-2.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-[var(--btn-regular-bg)] text-[var(--primary)] border border-[var(--primary)]/20 -translate-y-1">
+                    <Icon name="material-symbols:keep-rounded" class="text-[0.95rem]" />
+                    置顶
+                </span>
+            )}
             {title}
             <Icon class="inline text-[2rem] text-[var(--primary)] md:hidden translate-y-0.5 absolute" name="material-symbols:chevron-right-rounded" ></Icon>
             <Icon class="text-[var(--primary)] text-[2rem] transition hidden md:inline absolute translate-y-0.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0" name="material-symbols:chevron-right-rounded"></Icon>

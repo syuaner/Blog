@@ -47,6 +47,10 @@ export const navBarConfig: NavBarConfig = {
 			name: "图集",
 			url: "/gallery/",
 		},
+		{
+			name: "外链",
+			url: "/links/",
+		},
 		LinkPreset.About,
 		{
 			name: "GitHub",
