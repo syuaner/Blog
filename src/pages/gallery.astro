@@ -1,0 +1,121 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+interface GalleryItem {
+	img: ImageMetadata;
+	file: string;
+	caption: string;
+	isGif: boolean;
+}
+
+const modules = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/assets/gallery/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG,WEBP,GIF}",
+	{ eager: true },
+);
+
+const albumMap = new Map<string, GalleryItem[]>();
+
+for (const [fullPath, mod] of Object.entries(modules)) {
+	const rel = fullPath.replace(/^\/src\/assets\/gallery\//, "");
+	const parts = rel.split("/");
+	const album = parts.length > 1 ? parts[0] : "未分类";
+	const file = parts[parts.length - 1];
+	const extMatch = file.match(/\.([^.]+)$/);
+	const ext = extMatch ? extMatch[1].toLowerCase() : "";
+	const baseName = file.replace(/\.[^.]+$/, "");
+	const caption =
+		baseName
+			.replace(/^\d{4}-\d{2}-\d{2}[-_ ]?/, "")
+			.replace(/_/g, " ")
+			.trim() || baseName;
+
+	const item: GalleryItem = {
+		img: mod.default,
+		file,
+		caption,
+		isGif: ext === "gif",
+	};
+
+	const list = albumMap.get(album) ?? [];
+	list.push(item);
+	albumMap.set(album, list);
+}
+
+const albums = Array.from(albumMap.entries())
+	.map(([name, items]) => ({
+		name,
+		items: items.sort((a, b) => b.file.localeCompare(a.file, "zh-CN")),
+	}))
+	.sort((a, b) => {
+		if (a.name === "未分类") return 1;
+		if (b.name === "未分类") return -1;
+		return a.name.localeCompare(b.name, "zh-CN");
+	});
+
+const showAlbumHeading = !(albums.length === 1 && albums[0].name === "未分类");
+---
+
+<MainGridLayout title="图集" description="收藏的喜欢的、有意思的图片">
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-9 py-6 relative w-full">
+			<h1 class="text-2xl font-bold text-black/90 dark:text-white/90">图集</h1>
+			<p class="text-sm text-black/50 dark:text-white/50 mt-1 mb-6">
+				收藏的喜欢的、有意思的图片，点击可全屏放大查看。
+			</p>
+
+			{albums.length === 0 ? (
+				<div class="py-12 text-center text-black/50 dark:text-white/50">
+					还没有图片，把图片放进 <code>src/assets/gallery/</code> 即可
+				</div>
+			) : (
+				<div class="space-y-8">
+					{albums.map((album) => (
+						<section>
+							{showAlbumHeading && (
+								<h2 class="text-lg font-semibold text-black/80 dark:text-white/80 mb-3 flex items-baseline gap-2">
+									<span>{album.name}</span>
+									<span class="text-xs font-normal text-black/40 dark:text-white/40">
+										{album.items.length} 张
+									</span>
+								</h2>
+							)}
+							<div class="gallery-grid columns-2 md:columns-3 gap-3">
+								{album.items.map(({ img, caption, isGif }) => (
+									<figure class="break-inside-avoid mb-3">
+										{isGif ? (
+											<img
+												src={img.src}
+												alt={caption}
+												loading="lazy"
+												class="w-full rounded-lg cursor-zoom-in"
+												data-pswp-src={img.src}
+												data-pswp-width={img.width}
+												data-pswp-height={img.height}
+											/>
+										) : (
+											<Image
+												src={img}
+												width={600}
+												alt={caption}
+												loading="lazy"
+												class="w-full rounded-lg cursor-zoom-in"
+												data-pswp-src={img.src}
+												data-pswp-width={img.width}
+												data-pswp-height={img.height}
+											/>
+										)}
+										<figcaption class="text-sm text-black/50 dark:text-white/50 mt-1">
+											{caption}
+										</figcaption>
+									</figure>
+								))}
+							</div>
+						</section>
+					))}
+				</div>
+			)}
+		</div>
+	</div>
+</MainGridLayout>

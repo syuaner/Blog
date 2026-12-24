@@ -1,0 +1,352 @@
+---
+import { Icon } from "astro-icon/components";
+import { articleLinks, friendLinks } from "../data/links";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const GITHUB_ISSUE_BASE =
+	"https://github.com/syuaner/Blog/issues/new?template=friend-link.yml";
+
+function getDomain(rawUrl: string): string {
+	try {
+		return new URL(rawUrl).hostname.replace(/^www\./, "");
+	} catch {
+		return rawUrl;
+	}
+}
+---
+
+<MainGridLayout title="外链" description="好友的博客与值得收藏的各类网页文章">
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-6 sm:px-9 py-6 relative w-full space-y-10">
+			<div>
+				<h1 class="text-2xl font-bold text-black/90 dark:text-white/90">外链</h1>
+				<p class="text-sm text-black/50 dark:text-white/50 mt-1">
+					收录好友们的博客小站，以及平时看到觉得不错的网页文章与资源。
+				</p>
+			</div>
+
+			<!-- 好友的博客 -->
+			<section>
+				<div class="flex items-center justify-between mb-4">
+					<h2 class="text-lg font-semibold text-black/85 dark:text-white/85 flex items-center gap-2">
+						<Icon name="material-symbols:group-outline-rounded" class="text-[1.35rem] text-[var(--primary)]" />
+						<span>好友的博客</span>
+						{friendLinks.length > 0 && (
+							<span class="text-xs font-normal text-black/40 dark:text-white/40">
+								{friendLinks.length}
+							</span>
+						)}
+					</h2>
+				</div>
+
+				{friendLinks.length === 0 ? (
+					<div class="rounded-xl border border-dashed border-black/15 dark:border-white/15 py-8 px-4 text-center text-sm text-black/50 dark:text-white/50">
+						暂时还没有添加友链，欢迎通过下方表单申请交换友链～
+					</div>
+				) : (
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+						{friendLinks.map((friend) => (
+							<a
+								href={friend.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group flex items-center gap-3.5 p-3.5 rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-white/45 dark:bg-white/[0.04] hover:border-[var(--primary)]/40 hover:bg-white/75 dark:hover:bg-white/[0.08] transition"
+							>
+								{friend.avatar ? (
+									<img
+										src={friend.avatar}
+										alt={friend.name}
+										loading="lazy"
+										class="w-12 h-12 rounded-xl object-cover shrink-0 border border-black/5 dark:border-white/10"
+									/>
+								) : (
+									<div class="w-12 h-12 rounded-xl shrink-0 flex items-center justify-center font-bold text-lg bg-[var(--btn-regular-bg)] text-[var(--primary)]">
+										{friend.name.slice(0, 1).toUpperCase()}
+									</div>
+								)}
+								<div class="min-w-0 flex-1">
+									<div class="flex items-center gap-2">
+										<span class="font-semibold text-black/85 dark:text-white/85 group-hover:text-[var(--primary)] transition truncate">
+											{friend.name}
+										</span>
+										{friend.tag && (
+											<span class="text-[11px] px-1.5 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--btn-content)] shrink-0">
+												{friend.tag}
+											</span>
+										)}
+									</div>
+									<p class="text-xs text-black/55 dark:text-white/55 mt-0.5 line-clamp-2">
+										{friend.description}
+									</p>
+								</div>
+								<Icon
+									name="fa6-solid:arrow-up-right-from-square"
+									class="text-xs text-black/25 dark:text-white/25 group-hover:text-[var(--primary)] transition shrink-0"
+								/>
+							</a>
+						))}
+					</div>
+				)}
+			</section>
+
+			<!-- 网页文章与资源收藏 -->
+			<section>
+				<div class="flex items-center justify-between mb-4">
+					<h2 class="text-lg font-semibold text-black/85 dark:text-white/85 flex items-center gap-2">
+						<Icon name="material-symbols:bookmarks-outline-rounded" class="text-[1.35rem] text-[var(--primary)]" />
+						<span>网页文章与收藏</span>
+						{articleLinks.length > 0 && (
+							<span class="text-xs font-normal text-black/40 dark:text-white/40">
+								{articleLinks.length}
+							</span>
+						)}
+					</h2>
+				</div>
+
+				{articleLinks.length === 0 ? (
+					<div class="rounded-xl border border-dashed border-black/15 dark:border-white/15 py-8 px-4 text-center text-sm text-black/50 dark:text-white/50">
+						暂时还没有收录外部文章，编辑 <code>src/data/links.ts</code> 中的 <code>articleLinks</code> 即可添加。
+					</div>
+				) : (
+					<div class="space-y-2.5">
+						{articleLinks.map((item) => (
+							<a
+								href={item.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group flex items-start justify-between gap-4 p-4 rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-white/45 dark:bg-white/[0.04] hover:border-[var(--primary)]/40 hover:bg-white/75 dark:hover:bg-white/[0.08] transition"
+							>
+								<div class="min-w-0 flex-1">
+									<div class="flex flex-wrap items-center gap-2">
+										<span class="font-semibold text-black/85 dark:text-white/85 group-hover:text-[var(--primary)] transition">
+											{item.title}
+										</span>
+										{item.category && (
+											<span class="text-[11px] px-2 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--btn-content)]">
+												{item.category}
+											</span>
+										)}
+									</div>
+									{item.description && (
+										<p class="text-sm text-black/60 dark:text-white/60 mt-1">
+											{item.description}
+										</p>
+									)}
+									<div class="text-xs text-black/40 dark:text-white/40 mt-1.5 flex items-center gap-2">
+										{item.source && <span>{item.source}</span>}
+										{item.source && <span>·</span>}
+										<span>{getDomain(item.url)}</span>
+									</div>
+								</div>
+								<Icon
+									name="fa6-solid:arrow-up-right-from-square"
+									class="text-xs mt-1 text-black/25 dark:text-white/25 group-hover:text-[var(--primary)] transition shrink-0"
+								/>
+							</a>
+						))}
+					</div>
+				)}
+			</section>
+
+			<!-- 友链快捷申请 -->
+			<section class="pt-4 border-t border-black/[0.08] dark:border-white/[0.08]">
+				<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+					<h2 class="text-lg font-semibold text-black/85 dark:text-white/85 flex items-center gap-2">
+						<Icon name="material-symbols:add-link-rounded" class="text-[1.35rem] text-[var(--primary)]" />
+						<span>申请友链</span>
+					</h2>
+					<a
+						href={GITHUB_ISSUE_BASE}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-xs sm:text-sm text-[var(--primary)] hover:underline inline-flex items-center gap-1"
+					>
+						<span>直接打开 GitHub 空白模板</span>
+						<Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.7rem]" />
+					</a>
+				</div>
+
+				<!-- 三步说明 -->
+				<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+					<div class="rounded-xl p-3.5 border border-black/[0.06] dark:border-white/[0.08] bg-white/40 dark:bg-white/[0.03]">
+						<div class="text-xs font-mono text-[var(--primary)] font-semibold">01 / APPLY</div>
+						<div class="text-sm font-semibold text-black/85 dark:text-white/85 mt-0.5">填写友链信息</div>
+						<p class="text-xs text-black/55 dark:text-white/55 mt-1">
+							填写下方表单自动生成申请单并跳转 GitHub Issues 提交。
+						</p>
+					</div>
+					<div class="rounded-xl p-3.5 border border-black/[0.06] dark:border-white/[0.08] bg-white/40 dark:bg-white/[0.03]">
+						<div class="text-xs font-mono text-[var(--primary)] font-semibold">02 / REVIEW</div>
+						<div class="text-sm font-semibold text-black/85 dark:text-white/85 mt-0.5">站长核查</div>
+						<p class="text-xs text-black/55 dark:text-white/55 mt-1">
+							在 GitHub Issues 中核查站点可访问性与基本内容。
+						</p>
+					</div>
+					<div class="rounded-xl p-3.5 border border-black/[0.06] dark:border-white/[0.08] bg-white/40 dark:bg-white/[0.03]">
+						<div class="text-xs font-mono text-[var(--primary)] font-semibold">03 / MERGE</div>
+						<div class="text-sm font-semibold text-black/85 dark:text-white/85 mt-0.5">合入上线</div>
+						<p class="text-xs text-black/55 dark:text-white/55 mt-1">
+							审核通过后写入站点外链列表并自动部署发布。
+						</p>
+					</div>
+				</div>
+
+				<!-- 申请表单 -->
+				<form
+					id="friend-link-apply-form"
+					data-issue-base={GITHUB_ISSUE_BASE}
+					class="rounded-xl p-5 border border-black/[0.07] dark:border-white/[0.09] bg-white/45 dark:bg-white/[0.03] space-y-4"
+				>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+						<div>
+							<label for="fl-name" class="block text-xs font-medium text-black/70 dark:text-white/70 mb-1.5">
+								站点名称 <span class="text-red-500">*</span>
+							</label>
+							<input
+								id="fl-name"
+								name="site_name"
+								type="text"
+								required
+								placeholder="例如：芙卡的小站"
+								class="w-full rounded-lg px-3.5 py-2 text-sm bg-white/75 dark:bg-black/25 border border-black/10 dark:border-white/15 text-black/85 dark:text-white/85 placeholder:text-black/35 dark:placeholder:text-white/35 focus:outline-none focus:border-[var(--primary)] transition"
+							/>
+						</div>
+						<div>
+							<label for="fl-url" class="block text-xs font-medium text-black/70 dark:text-white/70 mb-1.5">
+								站点地址（HTTPS） <span class="text-red-500">*</span>
+							</label>
+							<input
+								id="fl-url"
+								name="site_url"
+								type="url"
+								required
+								placeholder="https://example.com"
+								class="w-full rounded-lg px-3.5 py-2 text-sm bg-white/75 dark:bg-black/25 border border-black/10 dark:border-white/15 text-black/85 dark:text-white/85 placeholder:text-black/35 dark:placeholder:text-white/35 focus:outline-none focus:border-[var(--primary)] transition"
+							/>
+						</div>
+					</div>
+
+					<div>
+						<label for="fl-desc" class="block text-xs font-medium text-black/70 dark:text-white/70 mb-1.5">
+							一句话简介 <span class="text-red-500">*</span>
+						</label>
+						<textarea
+							id="fl-desc"
+							name="description"
+							rows="2"
+							required
+							placeholder="简单介绍一下你的小站或主要写作方向"
+							class="w-full rounded-lg px-3.5 py-2 text-sm bg-white/75 dark:bg-black/25 border border-black/10 dark:border-white/15 text-black/85 dark:text-white/85 placeholder:text-black/35 dark:placeholder:text-white/35 focus:outline-none focus:border-[var(--primary)] transition resize-y"
+						></textarea>
+					</div>
+
+					<div>
+						<label for="fl-tag" class="block text-xs font-medium text-black/70 dark:text-white/70 mb-1.5">
+							站点标签（选填，逗号或空格分隔）
+						</label>
+						<input
+							id="fl-tag"
+							name="tag"
+							type="text"
+							placeholder="例如：CTF、AI、前端、随笔"
+							class="w-full rounded-lg px-3.5 py-2 text-sm bg-white/75 dark:bg-black/25 border border-black/10 dark:border-white/15 text-black/85 dark:text-white/85 placeholder:text-black/35 dark:placeholder:text-white/35 focus:outline-none focus:border-[var(--primary)] transition"
+						/>
+					</div>
+
+					<label class="flex items-start gap-2.5 text-xs sm:text-sm text-black/70 dark:text-white/70 cursor-pointer select-none pt-1">
+						<input
+							id="fl-confirm"
+							type="checkbox"
+							required
+							class="mt-0.5 rounded accent-[var(--primary)] cursor-pointer"
+						/>
+						<span>我已确认站点可正常访问，并知晓本次申请需经站长审核通过后才会展示。</span>
+					</label>
+
+					<div class="flex flex-wrap items-center gap-3 pt-1">
+						<button
+							type="submit"
+							class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-white hover:opacity-90 active:scale-95 transition cursor-pointer"
+						>
+							<span>前往 GitHub 提交审核申请</span>
+							<Icon name="fa6-solid:arrow-up-right-from-square" class="text-xs" />
+						</button>
+						<button
+							id="fl-copy-btn"
+							type="button"
+							class="btn-regular rounded-lg px-4 py-2 text-sm font-medium active:scale-95 cursor-pointer"
+						>
+							复制申请 JSON
+						</button>
+						<span id="fl-status" class="text-xs text-[var(--primary)] hidden"></span>
+					</div>
+				</form>
+			</section>
+		</div>
+	</div>
+</MainGridLayout>
+
+<script is:inline>
+	if (!window.__friendLinkFormBound) {
+		window.__friendLinkFormBound = true;
+
+		function readFormValues(form) {
+			const name = (form.querySelector("#fl-name")?.value || "").trim();
+			const url = (form.querySelector("#fl-url")?.value || "").trim();
+			const description = (form.querySelector("#fl-desc")?.value || "").trim();
+			const tag = (form.querySelector("#fl-tag")?.value || "").trim();
+			return { name, url, description, tag };
+		}
+
+		document.addEventListener("submit", (event) => {
+			const form = event.target;
+			if (!(form instanceof HTMLFormElement) || form.id !== "friend-link-apply-form") {
+				return;
+			}
+			event.preventDefault();
+			const { name, url, description, tag } = readFormValues(form);
+			const base = form.dataset.issueBase || "";
+			const params = new URLSearchParams();
+			params.set("title", `[友链申请] ${name}`);
+			params.set("site_name", name);
+			params.set("site_url", url);
+			params.set("description", description);
+			if (tag) {
+				params.set("tag", tag);
+			}
+			const targetUrl = `${base}&${params.toString()}`;
+			window.open(targetUrl, "_blank", "noopener,noreferrer");
+		});
+
+		document.addEventListener("click", async (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			const copyBtn = target.closest("#fl-copy-btn");
+			if (!copyBtn) return;
+
+			const form = document.getElementById("friend-link-apply-form");
+			if (!(form instanceof HTMLFormElement)) return;
+			const { name, url, description, tag } = readFormValues(form);
+			const payload = {
+				name: name || "站点名称",
+				url: url || "https://example.com",
+				description: description || "一句话简介",
+				...(tag ? { tag } : {}),
+			};
+			const statusEl = document.getElementById("fl-status");
+			try {
+				await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+				if (statusEl) {
+					statusEl.textContent = "已复制申请 JSON 到剪贴板";
+					statusEl.classList.remove("hidden");
+					setTimeout(() => statusEl.classList.add("hidden"), 2500);
+				}
+			} catch {
+				if (statusEl) {
+					statusEl.textContent = "复制失败，请手动复制";
+					statusEl.classList.remove("hidden");
+				}
+			}
+		});
+	}
+</script>

@@ -1,0 +1,59 @@
+---
+import { Icon } from "astro-icon/components";
+import { profileConfig } from "../config";
+import { url } from "../utils/url-utils";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+    id="site-footer"
+    class="w-full px-2 md:px-6 pt-6 pb-4 pointer-events-auto"
+>
+    <div
+        class="acrylic-bar rounded-2xl border border-[var(--acrylic-border)] shadow-[0_8px_30px_rgba(20,40,80,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs sm:text-sm"
+    >
+        <div class="transition text-75 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span>&copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name}. All Rights Reserved.</span>
+            <span class="hidden md:inline text-30">·</span>
+            <span class="hidden md:inline text-50">
+                Powered by
+                <a class="transition link text-[var(--primary)] font-medium" target="_blank" rel="noopener" href="https://astro.build">Astro</a>
+                &amp;
+                <a class="transition link text-[var(--primary)] font-medium" target="_blank" rel="noopener" href="https://github.com/saicaca/fuwari">Fuwari</a>
+            </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 ml-auto">
+            <a
+                class="btn-plain rounded-lg px-2.5 h-8 text-xs sm:text-sm font-medium gap-1"
+                target="_blank"
+                rel="noopener"
+                href={url("rss.xml")}
+                aria-label="RSS"
+            >
+                <Icon name="material-symbols:rss-feed-rounded" class="text-[1.05rem] text-[var(--primary)]" />
+                <span>RSS</span>
+            </a>
+            <a
+                class="btn-plain rounded-lg px-2.5 h-8 text-xs sm:text-sm font-medium gap-1"
+                target="_blank"
+                rel="noopener"
+                href={url("sitemap-index.xml")}
+                aria-label="Sitemap"
+            >
+                <Icon name="material-symbols:account-tree-outline-rounded" class="text-[1.05rem] text-[var(--primary)]" />
+                <span>Sitemap</span>
+            </a>
+            <button
+                type="button"
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+                aria-label="Back to Top"
+                class="btn-regular rounded-lg px-2.5 h-8 text-xs sm:text-sm font-medium gap-0.5 active:scale-95"
+            >
+                <Icon name="material-symbols:keyboard-arrow-up-rounded" class="text-[1.2rem]" />
+                <span>Top</span>
+            </button>
+        </div>
+    </div>
+</footer>
