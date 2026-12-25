@@ -35,7 +35,48 @@ export interface ArticleLink {
  *   tag: "CTF",
  * },
  */
-export const friendLinks: FriendLink[] = [];
+export const friendLinks: FriendLink[] = [
+	{
+		name: "Seahappy 的博客",
+		url: "https://lhl-blog.pages.dev/",
+		description: "也是一个交流平台",
+	},
+	{
+		name: "朝西的窗",
+		url: "https://azusaaa.com/",
+		description: "好友的个人博客",
+	},
+	{
+		name: "Noir-0814",
+		url: "https://noir-0814.github.io/",
+		description: "个人博客与技术文档",
+	},
+	{
+		name: "月白小筑",
+		url: "https://www.bluish-white.top/",
+		description: "把日子过成一首明亮的诗",
+	},
+	{
+		name: "pigeon的拟态日常",
+		url: "https://pigeon-blog-4es.pages.dev/",
+		description: "个人博客与交互实验室",
+	},
+	{
+		name: "November Notes",
+		url: "https://nov-ember.github.io/november-notes/",
+		description: "好友的个人笔记与博客",
+	},
+	{
+		name: "ChickenHu's Blog",
+		url: "https://chickiehu.pages.dev/",
+		description: "好友的个人博客",
+	},
+	{
+		name: "HYW's Schema",
+		url: "https://blog.hyw67.workers.dev/",
+		description: "好友的个人博客",
+	},
+];
 
 /**
  * 收录的各类网页文章与资源
