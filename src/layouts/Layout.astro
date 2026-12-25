@@ -559,6 +559,36 @@ function createPhotoSwipe() {
 		return itemData
 	})
 
+	lightbox.on("uiRegister", () => {
+		lightbox.pswp?.ui?.registerElement({
+			name: "download-button",
+			order: 8,
+			isButton: true,
+			tagName: "a",
+			html: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>',
+			onInit: (el, pswpInstance) => {
+				el.setAttribute("download", "")
+				el.setAttribute("data-no-swup", "")
+				el.setAttribute("title", "下载原图")
+				el.setAttribute("aria-label", "下载原图")
+				el.style.display = "flex"
+				el.style.alignItems = "center"
+				el.style.justifyContent = "center"
+
+				pswpInstance.on("change", () => {
+					const slideData = pswpInstance.currSlide?.data
+					if (slideData?.src) {
+						el.setAttribute("href", slideData.src)
+					}
+					const sourceEl = slideData?.element
+					const filename =
+						sourceEl instanceof HTMLElement ? sourceEl.dataset.pswpFilename : ""
+					el.setAttribute("download", filename || "")
+				})
+			},
+		})
+	})
+
 	lightbox.init()
 }
 
