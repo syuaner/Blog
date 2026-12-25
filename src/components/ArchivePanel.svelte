@@ -148,4 +148,12 @@ onMount(async () => {
             {/each}
         </div>
     {/each}
+
+    <div
+            class="mt-6 pt-4 border-t border-dashed border-black/10 dark:border-white/10 text-xs font-mono text-black/35 dark:text-white/35 flex flex-wrap items-center justify-between gap-2 select-all"
+            title="也许值得顺着线索看一看"
+    >
+        <span>// 归档的缝隙里藏着两枚碎片：一枚沉睡在页面的源码注释中，另一枚伪装在某篇语焉不详的文字里。</span>
+        <span class="opacity-70">[ ? / ? ]</span>
+    </div>
 </div>

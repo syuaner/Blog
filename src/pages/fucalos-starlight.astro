@@ -1,0 +1,30 @@
+---
+import DanmakuGame from "@components/DanmakuGame.svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout title="星海弹幕试炼" description="隐藏彩蛋关卡">
+	<meta slot="head" name="robots" content="noindex, nofollow" />
+	<div
+		data-pagefind-ignore
+		class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32"
+	>
+		<div class="card-base z-10 px-4 sm:px-6 md:px-8 py-5 relative w-full">
+			<div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+				<div>
+					<div class="text-xs font-mono tracking-widest text-[var(--primary)] mb-0.5">
+						SECRET STAGE 02 // DANMAKU TRIAL
+					</div>
+					<h1 class="text-2xl font-bold text-black/90 dark:text-white/90">
+						星海弹幕试炼
+					</h1>
+				</div>
+				<p class="text-xs sm:text-sm text-black/55 dark:text-white/55">
+					选择角色并击破星海守望者，获取下一关加密压缩包的解压密码
+				</p>
+			</div>
+
+			<DanmakuGame client:only="svelte" />
+		</div>
+	</div>
+</MainGridLayout>

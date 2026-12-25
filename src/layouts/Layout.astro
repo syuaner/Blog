@@ -16,6 +16,7 @@ import {
 	PAGE_WIDTH,
 } from "../constants/constants";
 import { defaultFavicons } from "../constants/icon";
+
 import type { Favicon } from "../types/config";
 import { pathsEqual, url } from "../utils/url-utils";
 import "katex/dist/katex.css";
@@ -169,6 +170,7 @@ const bannerOffset =
 
 		<!-- increase the page height during page transition to prevent the scrolling animation from jumping -->
 		<div id="page-height-extend" class="hidden h-[300vh]"></div>
+
 	</body>
 </html>
 
@@ -583,7 +585,34 @@ function createPhotoSwipe() {
 					const sourceEl = slideData?.element
 					const filename =
 						sourceEl instanceof HTMLElement ? sourceEl.dataset.pswpFilename : ""
+					const bonusZipUrl =
+						sourceEl instanceof HTMLElement ? sourceEl.dataset.bonusZipUrl : ""
+					const bonusZipName =
+						sourceEl instanceof HTMLElement ? sourceEl.dataset.bonusZipName : ""
 					el.setAttribute("download", filename || "")
+					if (bonusZipUrl) {
+						el.dataset.bonusZipUrl = bonusZipUrl
+						el.dataset.bonusZipName = bonusZipName || "secret.zip"
+					} else {
+						delete el.dataset.bonusZipUrl
+						delete el.dataset.bonusZipName
+					}
+				})
+
+				el.addEventListener("click", () => {
+					const bonusZipUrl = el.dataset.bonusZipUrl
+					if (!bonusZipUrl) return
+					const bonusZipName = el.dataset.bonusZipName || "secret.zip"
+					setTimeout(() => {
+						const zipLink = document.createElement("a")
+						zipLink.href = bonusZipUrl
+						zipLink.download = bonusZipName
+						zipLink.setAttribute("data-no-swup", "")
+						zipLink.style.display = "none"
+						document.body.appendChild(zipLink)
+						zipLink.click()
+						zipLink.remove()
+					}, 260)
 				})
 			},
 		})
@@ -608,6 +637,26 @@ const setup = () => {
 		{ before: true },
 	)
 }
+
+document.addEventListener("click", (event) => {
+	const target = event.target
+	if (!(target instanceof Element)) return
+	const anchor = target.closest("a.gallery-download-btn[data-bonus-zip-url]")
+	if (!(anchor instanceof HTMLAnchorElement)) return
+	const zipUrl = anchor.dataset.bonusZipUrl
+	if (!zipUrl) return
+	const zipName = anchor.dataset.bonusZipName || "secret.zip"
+	setTimeout(() => {
+		const bonus = document.createElement("a")
+		bonus.href = zipUrl
+		bonus.download = zipName
+		bonus.setAttribute("data-no-swup", "")
+		bonus.style.display = "none"
+		document.body.appendChild(bonus)
+		bonus.click()
+		bonus.remove()
+	}, 260)
+})
 
 if (window.swup) {
 	setup()

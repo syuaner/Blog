@@ -2,7 +2,9 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
+import { EASTER_EGG_CONFIG } from "../data/easter-egg";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
 
 interface GalleryItem {
 	img: ImageMetadata;
@@ -83,7 +85,11 @@ const showAlbumHeading = !(albums.length === 1 && albums[0].name === "未分类"
 								</h2>
 							)}
 							<div class="gallery-grid columns-2 md:columns-3 gap-3">
-								{album.items.map(({ img, file, caption, isGif }) => (
+								{album.items.map(({ img, file, caption, isGif }) => {
+									const isEggTrigger = file === EASTER_EGG_CONFIG.galleryTriggerFilename;
+									const bonusZipUrl = isEggTrigger ? url(EASTER_EGG_CONFIG.bonusZipUrl) : undefined;
+									const bonusZipName = isEggTrigger ? EASTER_EGG_CONFIG.bonusZipFilename : undefined;
+									return (
 									<figure class="break-inside-avoid mb-3">
 										{isGif ? (
 											<img
@@ -95,6 +101,8 @@ const showAlbumHeading = !(albums.length === 1 && albums[0].name === "未分类"
 												data-pswp-width={img.width}
 												data-pswp-height={img.height}
 												data-pswp-filename={file}
+												data-bonus-zip-url={bonusZipUrl}
+												data-bonus-zip-name={bonusZipName}
 											/>
 										) : (
 											<Image
@@ -107,6 +115,8 @@ const showAlbumHeading = !(albums.length === 1 && albums[0].name === "未分类"
 												data-pswp-width={img.width}
 												data-pswp-height={img.height}
 												data-pswp-filename={file}
+												data-bonus-zip-url={bonusZipUrl}
+												data-bonus-zip-name={bonusZipName}
 											/>
 										)}
 										<figcaption class="flex items-center justify-between gap-2 text-sm text-black/55 dark:text-white/55 mt-1.5">
@@ -115,15 +125,18 @@ const showAlbumHeading = !(albums.length === 1 && albums[0].name === "未分类"
 												href={img.src}
 												download={file}
 												data-no-swup
+												data-bonus-zip-url={bonusZipUrl}
+												data-bonus-zip-name={bonusZipName}
 												title={`下载原图：${file}`}
-												class="inline-flex items-center gap-1 shrink-0 px-2 py-0.5 rounded-md text-xs text-black/50 dark:text-white/50 hover:text-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition"
+												class="gallery-download-btn inline-flex items-center gap-1 shrink-0 px-2 py-0.5 rounded-md text-xs text-black/50 dark:text-white/50 hover:text-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition"
 											>
 												<Icon name="material-symbols:download-rounded" class="text-[0.95rem]" />
 												<span>原图</span>
 											</a>
 										</figcaption>
 									</figure>
-								))}
+								);
+								})}
 							</div>
 						</section>
 					))}

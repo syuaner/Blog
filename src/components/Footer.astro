@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { profileConfig } from "../config";
+import { EASTER_EGG_CONFIG } from "../data/easter-egg";
 import { url } from "../utils/url-utils";
 
 const currentYear = new Date().getFullYear();
@@ -56,4 +57,5 @@ const currentYear = new Date().getFullYear();
             </button>
         </div>
     </div>
+    <Fragment set:html={EASTER_EGG_CONFIG.rsaCommentHtml} />
 </footer>
