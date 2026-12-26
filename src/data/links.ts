@@ -76,6 +76,11 @@ export const friendLinks: FriendLink[] = [
 		url: "https://blog.hyw67.workers.dev/",
 		description: "好友的个人博客",
 	},
+	{
+		name: "寒叶的小站",
+		url: "https://hanye.netlify.app/",
+		description: "充满好奇心的学生，不懈造梦的人。",
+	},
 ];
 
 /**
