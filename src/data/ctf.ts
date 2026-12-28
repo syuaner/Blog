@@ -42,4 +42,17 @@ export interface CtfChallenge {
  *   source: "CNSS 复刻",
  * },
  */
-export const ctfChallenges: CtfChallenge[] = [];
+export const ctfChallenges: CtfChallenge[] = [
+	{
+		id: "crazy-thursday",
+		title: "疯狂星期四 PLAN",
+		category: "Web",
+		difficulty: "Easy",
+		description:
+			"疯狂星期四点餐查询系统的数据库里藏着一张神秘表！附带实时 SQL/WAF 调试面板与分级提示，带你体验单趟删除型 WAF 的双写绕过与 UNION 联合注入。",
+		tags: ["SQL注入", "WAF双写绕过", "UNION查询"],
+		url: "/ctf/crazy-thursday/",
+		status: "ready",
+		source: "idea来源：UESTC CNSS-moder",
+	},
+];

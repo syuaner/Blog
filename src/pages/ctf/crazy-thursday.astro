@@ -1,0 +1,54 @@
+---
+import CtfCrazyThursday from "@components/CtfCrazyThursday.svelte";
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout
+	title="疯狂星期四 PLAN - CTF 靶场"
+	description="面向入门与非网安朋友改造的 SQL 注入 + 单趟删除型 WAF 双写绕过互动练习题"
+>
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-6 sm:px-9 py-6 relative w-full space-y-6">
+			<!-- Header & Prominent Idea Attribution -->
+			<div class="space-y-3">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<a
+						href="/ctf/"
+						class="inline-flex items-center gap-1 text-xs font-medium text-black/55 dark:text-white/55 hover:text-[var(--primary)] transition"
+					>
+						<Icon name="material-symbols:arrow-back-rounded" class="text-sm" />
+						<span>返回 CTF 靶场大厅</span>
+					</a>
+
+					<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">
+						<Icon name="material-symbols:lightbulb-outline-rounded" class="text-sm" />
+						<span>idea来源：UESTC CNSS-moder</span>
+					</span>
+				</div>
+
+				<div>
+					<div class="flex flex-wrap items-center gap-2 mb-1">
+						<span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--primary)]">
+							Web
+						</span>
+						<span class="text-xs font-medium px-2 py-0.5 rounded-md border bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25">
+							Easy
+						</span>
+						<span class="text-xs text-black/45 dark:text-white/45">
+							#SQL注入 #WAF双写绕过 #UNION联合查询
+						</span>
+					</div>
+					<h1 class="text-2xl font-bold text-black/90 dark:text-white/90">
+						疯狂星期四 PLAN（教学复刻版）
+					</h1>
+					<p class="text-sm text-black/60 dark:text-white/60 mt-1.5 leading-relaxed">
+						听说这家「疯狂星期四点餐系统」的数据库里除了普通菜单外，还藏着一张神秘兑换码表。系统配备了关键词过滤 WAF，试着利用 SQL 注入绕过过滤，把藏在数据库里的 Flag 查出来吧！
+					</p>
+				</div>
+			</div>
+
+			<CtfCrazyThursday client:only="svelte" />
+		</div>
+	</div>
+</MainGridLayout>
