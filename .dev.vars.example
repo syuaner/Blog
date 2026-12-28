@@ -1,0 +1,5 @@
+# 复制此文件为 .dev.vars（已加入 .gitignore，不会提交到 Git）用于本地 wrangler dev 调试
+# 线上请到 Cloudflare 控制台 -> Workers -> 设置 -> 变量和机密 中配置同名 Secret
+
+ADMIN_TOKEN=change-me-to-a-strong-random-token
+CTF_FLAG=flag{example_local_flag}

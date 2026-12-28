@@ -1,8 +1,18 @@
 {
   "name": "blog",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-15",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
+  // 后续如需数据库或键值存储，可按需解开下方注释并填入在 Cloudflare 创建后的 ID：
+  // "d1_databases": [
+  //   { "binding": "DB", "database_name": "blog-db", "database_id": "<your-d1-id>" }
+  // ],
+  // "kv_namespaces": [
+  //   { "binding": "KV", "id": "<your-kv-id>" }
+  // ]
 }
