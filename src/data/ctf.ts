@@ -1,0 +1,45 @@
+export type CtfDifficulty = "Easy" | "Medium" | "Hard";
+export type CtfStatus = "ready" | "wip";
+
+export interface CtfChallenge {
+	/** 唯一标识，建议与页面路由一致，如 "magic-calculator" */
+	id: string;
+	/** 题目名称 */
+	title: string;
+	/** 题型分类，如 "Web"、"Misc"、"Web + Misc" */
+	category: string;
+	/** 难度等级 */
+	difficulty: CtfDifficulty;
+	/** 题目一句话简介或背景故事 */
+	description: string;
+	/** 考点标签，如 ["SSTI", "八进制绕过"] */
+	tags: string[];
+	/** 题目页面路由，例如 "/ctf/magic-calculator/" */
+	url: string;
+	/** 状态：ready（可挑战）或 wip（制作中） */
+	status: CtfStatus;
+	/** 原题出处/灵感来源（可选） */
+	source?: string;
+}
+
+/**
+ * CTF 复刻题目列表
+ * 新增题目步骤：
+ * 1. 在 src/pages/ctf/<id>.astro 新建题目交互页；
+ * 2. 若需后端交互，在 worker/routes/ctf.ts 注册 /api/ctf/<id> 接口；
+ * 3. 在下方数组添加一条记录即可自动展示在 /ctf/ 大厅。
+ *
+ * 添加示例：
+ * {
+ *   id: "magic-calculator",
+ *   title: "Magic Calculator",
+ *   category: "Web",
+ *   difficulty: "Medium",
+ *   description: "只能输入数字和符号的魔法计算器，试着读出藏在沙箱里的 Flag。",
+ *   tags: ["Jinja2", "SSTI", "八进制绕过"],
+ *   url: "/ctf/magic-calculator/",
+ *   status: "ready",
+ *   source: "CNSS 复刻",
+ * },
+ */
+export const ctfChallenges: CtfChallenge[] = [];
