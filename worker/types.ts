@@ -2,6 +2,9 @@ export interface Env {
 	/** Cloudflare Workers Static Assets 静态资源绑定（对应 ./dist） */
 	ASSETS: Fetcher;
 
+	/** Cloudflare D1 数据库绑定（用于留言板等持久化功能） */
+	DB?: D1Database;
+
 	/**
 	 * 以下为敏感配置（Secrets）：
 	 * - 本地开发写在 .dev.vars（已加入 .gitignore，绝不提交到 Git）
@@ -10,11 +13,7 @@ export interface Env {
 	ADMIN_TOKEN?: string;
 	CTF_FLAG?: string;
 
-	/**
-	 * 后续需要持久化存储（如排行榜、动态开关、友链审批）时，
-	 * 在 wrangler.jsonc 中解除对应绑定注释并在此启用：
-	 */
-	// DB?: D1Database;
+	/** 后续需要键值存储时可在 wrangler.jsonc 中添加绑定并在此启用 */
 	// KV?: KVNamespace;
 }
 

@@ -1,5 +1,6 @@
 import { handleAdminRoutes } from "./routes/admin";
 import { handleCtfRoutes } from "./routes/ctf";
+import { handleGuestbookRoutes } from "./routes/guestbook";
 import { type Env, jsonResponse } from "./types";
 
 export default {
@@ -15,6 +16,15 @@ export default {
 					service: "fucalos-blog-worker",
 					timestamp: new Date().toISOString(),
 				});
+			}
+
+			// 留言板模块
+			if (
+				pathname === "/api/guestbook" ||
+				pathname.startsWith("/api/guestbook/")
+			) {
+				const subPath = pathname.slice("/api/guestbook".length);
+				return handleGuestbookRoutes(request, env, subPath);
 			}
 
 			// CTF 与彩蛋模块

@@ -52,6 +52,10 @@ export const navBarConfig: NavBarConfig = {
 			url: "/ctf/",
 		},
 		{
+			name: "留言",
+			url: "/guestbook/",
+		},
+		{
 			name: "外链",
 			url: "/links/",
 		},

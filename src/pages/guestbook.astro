@@ -1,0 +1,474 @@
+---
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout title="留言" description="在芙卡的小站留下一句话吧">
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-6 sm:px-9 py-6 relative w-full space-y-6">
+			<!-- 标题与管理员开关 -->
+			<div class="flex flex-wrap items-start justify-between gap-3">
+				<div>
+					<h1 class="text-2xl font-bold text-black/90 dark:text-white/90 flex items-center gap-2">
+						<Icon name="material-symbols:chat-outline-rounded" class="text-[1.55rem] text-[var(--primary)]" />
+						<span>留言板</span>
+					</h1>
+					<p class="text-sm text-black/55 dark:text-white/55 mt-1">
+						路过就留下一句话吧～需要署名，每条留言不超过 120 字。
+					</p>
+				</div>
+
+				<button
+					id="gb-admin-toggle"
+					type="button"
+					class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-black/45 dark:text-white/45 hover:text-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition cursor-pointer"
+				>
+					<Icon name="material-symbols:admin-panel-settings-outline-rounded" class="text-base" />
+					<span id="gb-admin-toggle-label">管理</span>
+				</button>
+			</div>
+
+			<!-- 管理员验证面板（默认折叠） -->
+			<div
+				id="gb-admin-panel"
+				class="hidden rounded-xl p-4 border border-black/[0.08] dark:border-white/[0.10] bg-white/55 dark:bg-white/[0.05] space-y-2.5"
+			>
+				<div class="flex flex-wrap items-center gap-2">
+					<input
+						id="gb-admin-token"
+						type="password"
+						autocomplete="off"
+						placeholder="输入管理员密钥（ADMIN_TOKEN）以开启删除权限"
+						class="flex-1 min-w-[200px] rounded-lg px-3 py-1.5 text-sm bg-white/80 dark:bg-black/30 border border-black/10 dark:border-white/15 text-black/85 dark:text-white/85 placeholder:text-black/35 dark:placeholder:text-white/35 focus:outline-none focus:border-[var(--primary)] transition"
+					/>
+					<button
+						id="gb-admin-login"
+						type="button"
+						class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-white hover:opacity-90 active:scale-95 transition cursor-pointer"
+					>
+						验证进入
+					</button>
+					<button
+						id="gb-admin-logout"
+						type="button"
+						class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 transition cursor-pointer"
+					>
+						退出管理
+					</button>
+				</div>
+				<div id="gb-admin-status" class="text-xs text-black/55 dark:text-white/55 hidden"></div>
+			</div>
+
+			<!-- 发布留言表单 -->
+			<form
+				id="gb-form"
+				class="rounded-xl p-5 border border-black/[0.07] dark:border-white/[0.09] bg-white/45 dark:bg-white/[0.03] space-y-3.5"
+			>
+				<div class="flex flex-col sm:flex-row sm:items-center gap-3">
+					<div class="sm:w-56">
+						<label for="gb-author" class="block text-xs font-medium text-black/70 dark:text-white/70 mb-1">
+							署名 <span class="text-rose-500">*</span>
+						</label>
+						<input
+							id="gb-author"
+							name="author"
+							type="text"
+							required
+							maxlength="20"
+							placeholder="怎么称呼你（最多 20 字）"
+							class="w-full rounded-lg px-3 py-2 text-sm bg-white/75 dark:bg-black/25 border border-black/10 dark:border-white/15 text-black/85 dark:text-white/85 placeholder:text-black/35 dark:placeholder:text-white/35 focus:outline-none focus:border-[var(--primary)] transition"
+						/>
+					</div>
+					<div class="flex-1 text-xs text-black/45 dark:text-white/45 sm:pt-5">
+						支持纯文本，友善交流，不合规内容会被站长清理。
+					</div>
+				</div>
+
+				<div>
+					<div class="flex items-center justify-between mb-1">
+						<label for="gb-content" class="text-xs font-medium text-black/70 dark:text-white/70">
+							留言内容 <span class="text-rose-500">*</span>
+						</label>
+						<span id="gb-counter" class="text-xs font-mono text-black/45 dark:text-white/45">
+							0 / 120
+						</span>
+					</div>
+					<textarea
+						id="gb-content"
+						name="content"
+						rows="3"
+						required
+						maxlength="120"
+						placeholder="写点什么吧……（最多 120 字）"
+						class="w-full rounded-lg px-3.5 py-2.5 text-sm bg-white/75 dark:bg-black/25 border border-black/10 dark:border-white/15 text-black/85 dark:text-white/85 placeholder:text-black/35 dark:placeholder:text-white/35 focus:outline-none focus:border-[var(--primary)] transition resize-none"
+					></textarea>
+				</div>
+
+				<div class="flex flex-wrap items-center gap-3">
+					<button
+						id="gb-submit"
+						type="submit"
+						class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-white hover:opacity-90 active:scale-95 transition cursor-pointer disabled:opacity-50"
+					>
+						<Icon name="material-symbols:send-rounded" class="text-base" />
+						<span>发布留言</span>
+					</button>
+					<span id="gb-feedback" class="text-xs hidden"></span>
+				</div>
+			</form>
+
+			<!-- 留言列表 -->
+			<section class="space-y-3">
+				<div class="flex items-center justify-between">
+					<h2 class="text-base font-semibold text-black/85 dark:text-white/85 flex items-center gap-2">
+						<span>最新留言</span>
+						<span id="gb-count" class="text-xs font-normal text-black/45 dark:text-white/45"></span>
+					</h2>
+					<button
+						id="gb-refresh"
+						type="button"
+						class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs text-black/50 dark:text-white/50 hover:text-[var(--primary)] hover:bg-[var(--btn-plain-bg-hover)] transition cursor-pointer"
+					>
+						<Icon name="material-symbols:refresh-rounded" class="text-sm" />
+						<span>刷新</span>
+					</button>
+				</div>
+
+				<div id="gb-list" class="space-y-3">
+					<div class="rounded-xl border border-dashed border-black/15 dark:border-white/15 py-10 px-4 text-center text-sm text-black/45 dark:text-white/45">
+						正在加载留言…
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+</MainGridLayout>
+
+<script is:inline>
+	(() => {
+		const ADMIN_STORAGE_KEY = "fucalos_gb_admin_token";
+		const AUTHOR_STORAGE_KEY = "fucalos_gb_last_author";
+
+		function getAdminToken() {
+			return sessionStorage.getItem(ADMIN_STORAGE_KEY) || "";
+		}
+
+		function setFeedback(el, text, isError = false) {
+			if (!el) return;
+			el.textContent = text;
+			el.classList.remove(
+				"hidden",
+				"text-rose-500",
+				"text-emerald-600",
+				"dark:text-emerald-400",
+				"text-black/55",
+				"dark:text-white/55",
+			);
+			if (isError) {
+				el.classList.add("text-rose-500");
+			} else {
+				el.classList.add("text-emerald-600", "dark:text-emerald-400");
+			}
+		}
+
+		function formatTime(iso) {
+			try {
+				const d = new Date(iso);
+				const pad = (n) => String(n).padStart(2, "0");
+				return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+			} catch {
+				return iso || "";
+			}
+		}
+
+		function updateAdminUi() {
+			const token = getAdminToken();
+			const isAdmin = Boolean(token);
+			const toggleLabel = document.getElementById("gb-admin-toggle-label");
+			const logoutBtn = document.getElementById("gb-admin-logout");
+			const loginBtn = document.getElementById("gb-admin-login");
+			const tokenInput = document.getElementById("gb-admin-token");
+
+			if (toggleLabel) toggleLabel.textContent = isAdmin ? "管理中" : "管理";
+			if (logoutBtn) logoutBtn.classList.toggle("hidden", !isAdmin);
+			if (loginBtn) loginBtn.classList.toggle("hidden", isAdmin);
+			if (tokenInput) tokenInput.classList.toggle("hidden", isAdmin);
+		}
+
+		function renderMessages(messages) {
+			const listEl = document.getElementById("gb-list");
+			const countEl = document.getElementById("gb-count");
+			if (!listEl) return;
+
+			if (countEl) {
+				countEl.textContent = messages.length > 0 ? `共 ${messages.length} 条` : "";
+			}
+
+			listEl.innerHTML = "";
+			if (!messages.length) {
+				const empty = document.createElement("div");
+				empty.className =
+					"rounded-xl border border-dashed border-black/15 dark:border-white/15 py-10 px-4 text-center text-sm text-black/45 dark:text-white/45";
+				empty.textContent = "还没有留言，来抢个沙发吧～";
+				listEl.appendChild(empty);
+				return;
+			}
+
+			const isAdmin = Boolean(getAdminToken());
+
+			for (const item of messages) {
+				const card = document.createElement("article");
+				card.className =
+					"rounded-xl p-4 border border-black/[0.06] dark:border-white/[0.08] bg-white/45 dark:bg-white/[0.04] space-y-2 transition";
+
+				const header = document.createElement("div");
+				header.className = "flex items-center justify-between gap-2";
+
+				const left = document.createElement("div");
+				left.className = "flex items-center gap-2.5 min-w-0";
+
+				const avatar = document.createElement("div");
+				avatar.className =
+					"w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold bg-[var(--btn-regular-bg)] text-[var(--primary)]";
+				avatar.textContent = (item.author || "?").slice(0, 1).toUpperCase();
+
+				const author = document.createElement("span");
+				author.className =
+					"font-semibold text-sm text-black/85 dark:text-white/85 truncate";
+				author.textContent = item.author;
+
+				const time = document.createElement("time");
+				time.className = "text-xs text-black/40 dark:text-white/40 shrink-0";
+				time.textContent = formatTime(item.created_at);
+
+				left.appendChild(avatar);
+				left.appendChild(author);
+				left.appendChild(time);
+				header.appendChild(left);
+
+				if (isAdmin) {
+					const delBtn = document.createElement("button");
+					delBtn.type = "button";
+					delBtn.dataset.deleteId = String(item.id);
+					delBtn.className =
+						"gb-delete-btn px-2.5 py-1 rounded-md text-xs font-medium bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 transition cursor-pointer shrink-0";
+					delBtn.textContent = "删除";
+					header.appendChild(delBtn);
+				}
+
+				const body = document.createElement("p");
+				body.className =
+					"text-sm text-black/75 dark:text-white/75 whitespace-pre-wrap break-words leading-relaxed pl-9";
+				body.textContent = item.content;
+
+				card.appendChild(header);
+				card.appendChild(body);
+				listEl.appendChild(card);
+			}
+		}
+
+		async function loadMessages() {
+			const listEl = document.getElementById("gb-list");
+			if (!listEl) return;
+
+			try {
+				const res = await fetch("/api/guestbook", { cache: "no-store" });
+				const data = await res.json();
+				if (!res.ok || !data.ok) {
+					listEl.innerHTML = "";
+					const errBox = document.createElement("div");
+					errBox.className =
+						"rounded-xl border border-dashed border-amber-500/35 bg-amber-500/5 py-8 px-4 text-center text-sm text-amber-700 dark:text-amber-300";
+					errBox.textContent =
+						data.message || data.error || "留言服务暂不可用（本地请使用 pnpm dev:worker 联调）。";
+					listEl.appendChild(errBox);
+					return;
+				}
+				renderMessages(data.messages || []);
+			} catch {
+				listEl.innerHTML = "";
+				const errBox = document.createElement("div");
+				errBox.className =
+					"rounded-xl border border-dashed border-black/15 dark:border-white/15 py-8 px-4 text-center text-sm text-black/50 dark:text-white/50";
+				errBox.textContent =
+					"未能连接到留言板接口（本地预览请运行 pnpm build && pnpm dev:worker）。";
+				listEl.appendChild(errBox);
+			}
+		}
+
+		function initGuestbookPage() {
+			const form = document.getElementById("gb-form");
+			if (!form) return;
+
+			const authorInput = document.getElementById("gb-author");
+			const savedAuthor = localStorage.getItem(AUTHOR_STORAGE_KEY);
+			if (authorInput instanceof HTMLInputElement && savedAuthor && !authorInput.value) {
+				authorInput.value = savedAuthor;
+			}
+
+			updateAdminUi();
+			loadMessages();
+		}
+
+		if (!window.__guestbookBound) {
+			window.__guestbookBound = true;
+
+			document.addEventListener("input", (event) => {
+				const target = event.target;
+				if (!(target instanceof HTMLTextAreaElement) || target.id !== "gb-content") {
+					return;
+				}
+				const len = Array.from(target.value).length;
+				const counter = document.getElementById("gb-counter");
+				if (counter) {
+					counter.textContent = `${len} / 120`;
+					counter.classList.toggle("text-amber-500", len >= 100 && len <= 120);
+					counter.classList.toggle("text-rose-500", len > 120);
+				}
+			});
+
+			document.addEventListener("submit", async (event) => {
+				const form = event.target;
+				if (!(form instanceof HTMLFormElement) || form.id !== "gb-form") return;
+				event.preventDefault();
+
+				const authorInput = form.querySelector("#gb-author");
+				const contentInput = form.querySelector("#gb-content");
+				const submitBtn = form.querySelector("#gb-submit");
+				const feedback = document.getElementById("gb-feedback");
+
+				const author = authorInput instanceof HTMLInputElement ? authorInput.value.trim() : "";
+				const content = contentInput instanceof HTMLTextAreaElement ? contentInput.value.trim() : "";
+
+				if (!author) {
+					setFeedback(feedback, "请先填写署名", true);
+					return;
+				}
+				if (!content) {
+					setFeedback(feedback, "请填写留言内容", true);
+					return;
+				}
+				if (Array.from(content).length > 120) {
+					setFeedback(feedback, "留言不能超过 120 字", true);
+					return;
+				}
+
+				if (submitBtn instanceof HTMLButtonElement) submitBtn.disabled = true;
+				try {
+					const res = await fetch("/api/guestbook", {
+						method: "POST",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify({ author, content }),
+					});
+					const data = await res.json();
+					if (!res.ok || !data.ok) {
+						setFeedback(feedback, data.message || data.error || "发布失败", true);
+						return;
+					}
+
+					localStorage.setItem(AUTHOR_STORAGE_KEY, author);
+					if (contentInput instanceof HTMLTextAreaElement) {
+						contentInput.value = "";
+					}
+					const counter = document.getElementById("gb-counter");
+					if (counter) {
+						counter.textContent = "0 / 120";
+						counter.classList.remove("text-amber-500", "text-rose-500");
+					}
+					setFeedback(feedback, "留言发布成功！", false);
+					await loadMessages();
+				} catch {
+					setFeedback(feedback, "网络错误，无法连接留言接口", true);
+				} finally {
+					if (submitBtn instanceof HTMLButtonElement) submitBtn.disabled = false;
+				}
+			});
+
+			document.addEventListener("click", async (event) => {
+				const target = event.target;
+				if (!(target instanceof Element)) return;
+
+				if (target.closest("#gb-refresh")) {
+					await loadMessages();
+					return;
+				}
+
+				if (target.closest("#gb-admin-toggle")) {
+					const panel = document.getElementById("gb-admin-panel");
+					if (panel) panel.classList.toggle("hidden");
+					return;
+				}
+
+				if (target.closest("#gb-admin-login")) {
+					const input = document.getElementById("gb-admin-token");
+					const status = document.getElementById("gb-admin-status");
+					const token = input instanceof HTMLInputElement ? input.value.trim() : "";
+					if (!token) {
+						setFeedback(status, "请输入管理员密钥", true);
+						return;
+					}
+					try {
+						const res = await fetch("/api/admin/status", {
+							headers: { Authorization: `Bearer ${token}` },
+						});
+						if (!res.ok) {
+							setFeedback(status, "密钥错误或未在服务端配置 ADMIN_TOKEN", true);
+							return;
+						}
+						sessionStorage.setItem(ADMIN_STORAGE_KEY, token);
+						if (input instanceof HTMLInputElement) input.value = "";
+						updateAdminUi();
+						setFeedback(status, "已进入管理模式，现在可删除任意留言", false);
+						await loadMessages();
+					} catch {
+						setFeedback(status, "验证失败，无法连接管理接口", true);
+					}
+					return;
+				}
+
+				if (target.closest("#gb-admin-logout")) {
+					const status = document.getElementById("gb-admin-status");
+					sessionStorage.removeItem(ADMIN_STORAGE_KEY);
+					updateAdminUi();
+					setFeedback(status, "已退出管理模式", false);
+					await loadMessages();
+					return;
+				}
+
+				const delBtn = target.closest(".gb-delete-btn");
+				if (delBtn instanceof HTMLButtonElement) {
+					const id = delBtn.dataset.deleteId;
+					if (!id || !confirm("确定要删除这条留言吗？")) return;
+					delBtn.disabled = true;
+					try {
+						const res = await fetch(`/api/guestbook/${id}`, {
+							method: "DELETE",
+							headers: { Authorization: `Bearer ${getAdminToken()}` },
+						});
+						const data = await res.json();
+						if (!res.ok || !data.ok) {
+							alert(data.error || "删除失败，请检查管理员权限");
+							delBtn.disabled = false;
+							return;
+						}
+						await loadMessages();
+					} catch {
+						alert("网络错误，删除失败");
+						delBtn.disabled = false;
+					}
+				}
+			});
+
+			const bindSwup = () => {
+				window.swup?.hooks?.on("page:view", initGuestbookPage);
+			};
+			if (window?.swup?.hooks) {
+				bindSwup();
+			} else {
+				document.addEventListener("swup:enable", bindSwup);
+			}
+		}
+
+		initGuestbookPage();
+	})();
+</script>
