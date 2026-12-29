@@ -31,6 +31,7 @@ let result: QueryResponse | null = null;
 let showDebug = true;
 let showPrimer = false;
 let apiOfflineNote = false;
+let searchBoxEl: HTMLDivElement | undefined;
 
 let revealedHints = 0;
 
@@ -84,9 +85,12 @@ const HINTS = [
 	},
 ];
 
-async function runQuery(customQuery?: string) {
+async function runQuery(customQuery?: string, scrollToBox = false) {
 	if (customQuery !== undefined) {
 		query = customQuery;
+	}
+	if (scrollToBox) {
+		searchBoxEl?.scrollIntoView({ behavior: "smooth", block: "start" });
 	}
 	loading = true;
 	apiOfflineNote = false;
@@ -236,7 +240,10 @@ async function verifyFlag() {
 	</div>
 
 	<!-- Search Box -->
-	<div class="rounded-2xl p-5 bg-white/55 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 space-y-4">
+	<div
+		bind:this={searchBoxEl}
+		class="scroll-mt-24 rounded-2xl p-5 bg-white/55 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 space-y-4"
+	>
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<div class="font-bold text-base text-black/90 dark:text-white/95">
 				🍗 疯狂星期四菜单查询
@@ -418,7 +425,7 @@ async function verifyFlag() {
 							<div class="font-bold text-sky-700 dark:text-sky-300">{h.title}</div>
 							<button
 								type="button"
-								on:click={() => runQuery(h.tryPayload)}
+								on:click={() => runQuery(h.tryPayload, true)}
 								class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-sky-500/20 text-sky-700 dark:text-sky-200 hover:bg-sky-500/30 transition"
 							>
 								填入并运行体验 →

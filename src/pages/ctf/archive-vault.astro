@@ -1,0 +1,54 @@
+---
+import CtfArchiveVault from "@components/CtfArchiveVault.svelte";
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout
+	title="数字化档案馆 - CTF 靶场"
+	description="纯标准 HTTP 协议探案题：Link 发现、ETag/304 协商缓存、Basic 认证与 Range/206 分片传输"
+>
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-6 sm:px-9 py-6 relative w-full space-y-6">
+			<!-- Header & Prominent Idea Attribution -->
+			<div class="space-y-3">
+				<div class="flex flex-wrap items-center justify-between gap-2">
+					<a
+						href="/ctf/"
+						class="inline-flex items-center gap-1 text-xs font-medium text-black/55 dark:text-white/55 hover:text-[var(--primary)] transition"
+					>
+						<Icon name="material-symbols:arrow-back-rounded" class="text-sm" />
+						<span>返回 CTF 靶场大厅</span>
+					</a>
+
+					<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">
+						<Icon name="material-symbols:lightbulb-outline-rounded" class="text-sm" />
+						<span>idea来源：UESTC CNSS-moder</span>
+					</span>
+				</div>
+
+				<div>
+					<div class="flex flex-wrap items-center gap-2 mb-1">
+						<span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--primary)]">
+							Web
+						</span>
+						<span class="text-xs font-medium px-2 py-0.5 rounded-md border bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25">
+							Easy
+						</span>
+						<span class="text-xs text-black/45 dark:text-white/45">
+							#HTTP协议 #304协商缓存 #Basic认证 #Range分片
+						</span>
+					</div>
+					<h1 class="text-2xl font-bold text-black/90 dark:text-white/90">
+						数字化档案馆（HTTP 协议探案）
+					</h1>
+					<p class="text-sm text-black/60 dark:text-white/60 mt-1.5 leading-relaxed">
+						这座看似平平无奇的在线档案馆，把真正的密室入口、通行凭据和机密文件全藏在了标准 HTTP 响应头与状态码里。用内置的「HTTP 侦探工作台」（或你自己的 <code>curl</code>）一层层揭开秘密吧！
+					</p>
+				</div>
+			</div>
+
+			<CtfArchiveVault client:only="svelte" />
+		</div>
+	</div>
+</MainGridLayout>

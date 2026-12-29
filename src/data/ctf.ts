@@ -55,4 +55,16 @@ export const ctfChallenges: CtfChallenge[] = [
 		status: "ready",
 		source: "idea来源：UESTC CNSS-moder",
 	},
+	{
+		id: "archive-vault",
+		title: "数字化档案馆",
+		category: "Web",
+		difficulty: "Easy",
+		description:
+			"基于真实 HTTP 协议的交互式探案：通过内置侦探工作台（或 curl）依次利用 Link 头发现、ETag/304 协商缓存、Basic 认证与 Range/206 分片读取密室 Flag。",
+		tags: ["HTTP协议", "ETag/304", "Basic认证", "Range/206"],
+		url: "/ctf/archive-vault/",
+		status: "ready",
+		source: "idea来源：UESTC CNSS-moder",
+	},
 ];

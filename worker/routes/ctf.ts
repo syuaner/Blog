@@ -1,4 +1,5 @@
 import { type Env, jsonResponse } from "../types";
+import { handleArchiveVault } from "./archive-vault";
 import { handleCrazyThursday } from "./crazy-thursday";
 
 /**
@@ -29,6 +30,11 @@ export async function handleCtfRoutes(
 	) {
 		const action = subPath.slice("/crazy-thursday".length);
 		return handleCrazyThursday(request, env, action);
+	}
+
+	if (subPath === "/archive" || subPath.startsWith("/archive/")) {
+		const action = subPath.slice("/archive".length);
+		return handleArchiveVault(request, env, action);
 	}
 
 	return jsonResponse(
