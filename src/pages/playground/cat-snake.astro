@@ -1,0 +1,63 @@
+---
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout
+	title="贪吃猫 · 单人无尽模式"
+	description="参考《绝区零》蛇对蛇的抽象 HTML5 贪吃猫小游戏"
+>
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-4 sm:px-6 py-5 relative w-full space-y-4">
+			<!-- 顶部标题与操作栏 -->
+			<div class="flex flex-wrap items-center justify-between gap-3">
+				<div class="flex items-center gap-2.5">
+					<a
+						href="/playground/"
+						class="btn-plain rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-medium inline-flex items-center gap-1"
+					>
+						<Icon name="material-symbols:arrow-back-rounded" class="text-base" />
+						<span>Playground</span>
+					</a>
+					<h1 class="text-lg sm:text-xl font-bold text-black/90 dark:text-white/90">
+						贪吃猫 · 单人无尽模式
+					</h1>
+				</div>
+
+				<div class="flex items-center gap-2">
+					<a
+						href="/games/cat-snake/index.html"
+						target="_blank"
+						rel="noopener noreferrer"
+						data-no-swup
+						class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-white hover:opacity-90 active:scale-95 transition"
+					>
+						<Icon name="material-symbols:open-in-full-rounded" class="text-base" />
+						<span>全屏畅玩</span>
+					</a>
+				</div>
+			</div>
+
+			<!-- 游戏画布容器（独立 iframe，保证键盘事件与原版画质样式 100% 一致） -->
+			<div class="w-full rounded-xl overflow-hidden border border-black/10 dark:border-white/15 bg-black/5 dark:bg-black/30 shadow-inner">
+				<iframe
+					src="/games/cat-snake/index.html"
+					title="贪吃猫 · 单人无尽模式"
+					class="w-full h-[76vh] min-h-[560px] block border-0"
+					allowfullscreen
+				></iframe>
+			</div>
+
+			<!-- 操作提示 -->
+			<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-black/55 dark:text-white/55 px-1">
+				<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+					<span><kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono">WASD</kbd> / 方向键：转向</span>
+					<span><kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono">Space</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono">Shift</kbd>：冲刺</span>
+					<span><kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono">P</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono">Esc</kbd>：暂停</span>
+					<span><kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono">M</kbd>：静音</span>
+				</div>
+				<span>点击游戏画面即可聚焦键盘操作，建议大屏全屏体验最佳～</span>
+			</div>
+		</div>
+	</div>
+</MainGridLayout>

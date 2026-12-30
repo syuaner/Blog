@@ -1,0 +1,219 @@
+---
+import { Icon } from "astro-icon/components";
+import { type CtfDifficulty, ctfChallenges } from "../../data/ctf";
+import { miniGames } from "../../data/games";
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+
+const ctfReadyCount = ctfChallenges.filter((c) => c.status === "ready").length;
+const gameReadyCount = miniGames.filter((g) => g.status === "ready").length;
+
+const difficultyClass: Record<CtfDifficulty, string> = {
+	Easy: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25",
+	Medium:
+		"bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/25",
+	Hard: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/25",
+};
+---
+
+<MainGridLayout title="Playground" description="Fucalos 的 CTF 靶场与抽象小游戏游乐场">
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-6 sm:px-9 py-6 relative w-full space-y-10">
+			<!-- 页头 -->
+			<div class="flex flex-wrap items-start justify-between gap-4">
+				<div>
+					<h1 class="text-2xl font-bold text-black/90 dark:text-white/90 flex items-center gap-2">
+						<Icon name="material-symbols:sports-esports-outline-rounded" class="text-[1.65rem] text-[var(--primary)]" />
+						<span>Playground</span>
+					</h1>
+					<p class="text-sm text-black/55 dark:text-white/55 mt-1">
+						这里收录了自己复刻的 CTF-Web 练习靶场，以及随手做的抽象网页小游戏，欢迎随便玩玩～
+					</p>
+				</div>
+
+				<div class="flex items-center gap-2 text-xs">
+					<a
+						href="#ctf-arena"
+						class="px-2.5 py-1 rounded-lg bg-[var(--btn-regular-bg)] text-[var(--primary)] font-medium hover:opacity-85 transition"
+					>
+						CTF 靶场 · {ctfReadyCount}
+					</a>
+					<a
+						href="#mini-games"
+						class="px-2.5 py-1 rounded-lg bg-[var(--btn-regular-bg)] text-[var(--primary)] font-medium hover:opacity-85 transition"
+					>
+						小游戏 · {gameReadyCount}
+					</a>
+				</div>
+			</div>
+
+			<!-- 板块一：CTF 靶场 -->
+			<section id="ctf-arena" class="space-y-4">
+				<div class="flex items-center justify-between">
+					<h2 class="text-lg font-semibold text-black/85 dark:text-white/85 flex items-center gap-2">
+						<Icon name="material-symbols:terminal-rounded" class="text-[1.35rem] text-[var(--primary)]" />
+						<span>CTF 靶场</span>
+						<span class="text-xs font-normal text-black/40 dark:text-white/40">
+							{ctfChallenges.length} 题
+						</span>
+					</h2>
+				</div>
+
+				{ctfChallenges.length === 0 ? (
+					<div class="rounded-xl border border-dashed border-black/15 dark:border-white/15 py-10 px-6 text-center text-sm text-black/50 dark:text-white/50">
+						靶场筹备中，敬请期待。
+					</div>
+				) : (
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+						{ctfChallenges.map((item) => {
+							const isReady = item.status === "ready";
+							return (
+								<div class="rounded-xl p-5 border border-black/[0.07] dark:border-white/[0.09] bg-white/45 dark:bg-white/[0.04] flex flex-col justify-between gap-4 transition hover:border-[var(--primary)]/40">
+									<div class="space-y-2.5">
+										<div class="flex flex-wrap items-center justify-between gap-2">
+											<div class="flex items-center gap-2">
+												<span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--primary)]">
+													{item.category}
+												</span>
+												<span class={`text-xs font-medium px-2 py-0.5 rounded-md border ${difficultyClass[item.difficulty]}`}>
+													{item.difficulty}
+												</span>
+											</div>
+											{item.source && (
+												<span class="text-xs text-black/40 dark:text-white/40">
+													{item.source}
+												</span>
+											)}
+										</div>
+
+										<h3 class="text-lg font-bold text-black/90 dark:text-white/90">
+											{item.title}
+										</h3>
+										<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed">
+											{item.description}
+										</p>
+
+										{item.tags.length > 0 && (
+											<div class="flex flex-wrap gap-1.5 pt-1">
+												{item.tags.map((tag) => (
+													<span class="text-[11px] px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08] text-black/60 dark:text-white/60">
+														#{tag}
+													</span>
+												))}
+											</div>
+										)}
+									</div>
+
+									<div class="pt-1 flex items-center justify-end">
+										{isReady ? (
+											<a
+												href={item.url}
+												class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-[var(--primary)] text-white hover:opacity-90 active:scale-95 transition"
+											>
+												<span>开始挑战</span>
+												<Icon name="material-symbols:arrow-forward-rounded" class="text-base" />
+											</a>
+										) : (
+											<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-black/5 dark:bg-white/10 text-black/45 dark:text-white/45 cursor-not-allowed">
+												<Icon name="material-symbols:construction-rounded" class="text-sm" />
+												<span>制作中</span>
+											</span>
+										)}
+									</div>
+								</div>
+							);
+						})}
+					</div>
+				)}
+			</section>
+
+			<!-- 板块二：小游戏 -->
+			<section id="mini-games" class="space-y-4 pt-4 border-t border-black/[0.08] dark:border-white/[0.08]">
+				<div class="flex items-center justify-between">
+					<h2 class="text-lg font-semibold text-black/85 dark:text-white/85 flex items-center gap-2">
+						<Icon name="material-symbols:videogame-asset-outline-rounded" class="text-[1.35rem] text-[var(--primary)]" />
+						<span>小游戏</span>
+						<span class="text-xs font-normal text-black/40 dark:text-white/40">
+							{miniGames.length} 款
+						</span>
+					</h2>
+				</div>
+
+				{miniGames.length === 0 ? (
+					<div class="rounded-xl border border-dashed border-black/15 dark:border-white/15 py-10 px-6 text-center text-sm text-black/50 dark:text-white/50">
+						小游戏筹备中，敬请期待。
+					</div>
+				) : (
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+						{miniGames.map((game) => {
+							const isReady = game.status === "ready";
+							return (
+								<div class="rounded-xl p-5 border border-black/[0.07] dark:border-white/[0.09] bg-white/45 dark:bg-white/[0.04] flex flex-col justify-between gap-4 transition hover:border-[var(--primary)]/40">
+									<div class="space-y-2.5">
+										<div class="flex flex-wrap items-center justify-between gap-2">
+											<span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--btn-regular-bg)] text-[var(--primary)]">
+												{game.genre}
+											</span>
+											{game.note && (
+												<span class="text-xs text-black/40 dark:text-white/40">
+													{game.note}
+												</span>
+											)}
+										</div>
+
+										<h3 class="text-lg font-bold text-black/90 dark:text-white/90">
+											{game.title}
+										</h3>
+										<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed">
+											{game.description}
+										</p>
+
+										{game.tags.length > 0 && (
+											<div class="flex flex-wrap gap-1.5 pt-1">
+												{game.tags.map((tag) => (
+													<span class="text-[11px] px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08] text-black/60 dark:text-white/60">
+														#{tag}
+													</span>
+												))}
+											</div>
+										)}
+									</div>
+
+									<div class="pt-1 flex flex-wrap items-center justify-end gap-2">
+										{isReady ? (
+											<>
+												{game.standaloneUrl && (
+													<a
+														href={game.standaloneUrl}
+														target="_blank"
+														rel="noopener noreferrer"
+														data-no-swup
+														class="btn-regular rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium inline-flex items-center gap-1"
+													>
+														<span>全屏打开</span>
+														<Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.7rem]" />
+													</a>
+												)}
+												<a
+													href={game.url}
+													class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-[var(--primary)] text-white hover:opacity-90 active:scale-95 transition"
+												>
+													<span>开始游玩</span>
+													<Icon name="material-symbols:play-arrow-rounded" class="text-base" />
+												</a>
+											</>
+										) : (
+											<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-black/5 dark:bg-white/10 text-black/45 dark:text-white/45 cursor-not-allowed">
+												<Icon name="material-symbols:construction-rounded" class="text-sm" />
+												<span>制作中</span>
+											</span>
+										)}
+									</div>
+								</div>
+							);
+						})}
+					</div>
+				)}
+			</section>
+		</div>
+	</div>
+</MainGridLayout>

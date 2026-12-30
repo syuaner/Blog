@@ -7,11 +7,15 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
-  }
-  // 后续如需数据库或键值存储，可按需解开下方注释并填入在 Cloudflare 创建后的 ID：
-  // "d1_databases": [
-  //   { "binding": "DB", "database_name": "blog-db", "database_id": "<your-d1-id>" }
-  // ],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blog-guestbook",
+      "database_id": "2c07aec4-a908-47a6-b240-6c6381b29ff7"
+    }
+  ]
+  // 后续如需键值存储，可按需解开下方注释并填入在 Cloudflare 创建后的 ID：
   // "kv_namespaces": [
   //   { "binding": "KV", "id": "<your-kv-id>" }
   // ]

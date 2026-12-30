@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-stage="0">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>贪吃猫 · 单人无尽模式</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Full-bleed atmospheric sky/cosmos backdrop -->
+  <div id="bg-sky" aria-hidden="true">
+    <div class="sky-stars"></div>
+    <div class="sky-clouds"></div>
+    <div class="sky-horizon"></div>
+  </div>
+
+  <!-- Top-right floating utility pills (BV1U4STzrEue style) -->
+  <div id="top-actions">
+    <button id="pause-btn" class="pill-btn" title="暂停 (P/Esc)">暂停</button>
+    <button id="mute-btn" class="pill-btn" title="静音 (M)">声音: 开</button>
+    <button id="theme-btn" class="pill-btn" title="切换深浅色主题">浅色</button>
+  </div>
+
+  <div id="layout">
+    <!-- Left Column: Glass stats card + Bottom-left reactive NPC quip -->
+    <aside id="left-panel">
+      <div class="glass-card stats-card">
+        <div class="stats-header">
+          <img class="stats-avatar" src="assets/player_head.png" alt="极其猫">
+          <div>
+            <div class="stats-sub">极其猫 · 当前得分</div>
+            <div class="stats-big"><span id="hud-score">0</span> <small>分</small></div>
+          </div>
+        </div>
+
+        <div id="hud-stage" class="stage-label">阶段 1 · 悠闲觅食</div>
+        <div class="stage-progress-bar">
+          <div id="stage-progress-fill"></div>
+        </div>
+        <div id="hud-next" class="stage-next">还差 10 分到 砖块来袭</div>
+
+        <div class="stats-grid">
+          <div class="stat-line"><span>当前长度</span><strong id="hud-len">4 节</strong></div>
+          <div class="stat-line"><span>吃掉小猪</span><strong id="hud-pigs">0 只</strong></div>
+          <div class="stat-line"><span>场上敌蛇</span><strong id="hud-enemies">0 条</strong></div>
+          <div class="stat-line"><span>最高纪录</span><strong id="hud-best">0 分</strong></div>
+        </div>
+
+        <div class="energy-section" title="冲刺能量 (按住 Space / Shift)">
+          <div class="energy-head"><span>⚡ 冲刺能量</span><span id="energy-pct">100%</span></div>
+          <div class="energy-bar"><div id="energy-fill"></div></div>
+        </div>
+
+        <div id="hud-buffs"></div>
+      </div>
+
+      <!-- Bottom-left ambient NPC & comic speech bubble -->
+      <div id="npc-zone">
+        <div id="npc-bubble" class="comic-bubble">㊗️ 你吃慢点，群友快不够吃了！</div>
+        <img id="npc-img" src="assets/pig.png" alt="旁白角色">
+      </div>
+    </aside>
+
+    <!-- Center Column: Translucent checkerboard arena -->
+    <main id="center-panel">
+      <div id="stage-wrap">
+        <canvas id="game-canvas" width="1152" height="768"></canvas>
+
+        <!-- Non-intrusive centered milestone callout -->
+        <div id="stage-toast" class="hidden"></div>
+
+        <button id="mobile-boost-btn" class="mobile-boost" aria-label="冲刺">⚡ 冲刺</button>
+
+        <!-- Title Overlay (inspired by BV1U4STzrEue) -->
+        <section id="title-overlay" class="overlay">
+          <div class="title-layout">
+            <div class="title-hero">
+              <img src="assets/player_full.png" alt="极其猫">
+            </div>
+            <div class="overlay-card title-card">
+              <div class="logo-badge">单人无尽模式 · 48×32 大棋盘</div>
+              <h1 class="game-title">贪吃猫</h1>
+              <p class="game-subtitle">操控极其猫狂吃小猪（群友）变长！<br>分数越高，砖块、刺球和三位长猫对手会陆续登场。</p>
+
+              <div class="roster-row">
+                <div class="roster-item" style="--accent:#9b72f2">
+                  <img src="assets/player_head.png" alt="极其猫">
+                  <div class="roster-name">极其猫</div>
+                  <div class="roster-desc">玩家</div>
+                </div>
+                <div class="roster-item" style="--accent:#c9c3e6">
+                  <img src="assets/dragon_head.png" alt="白龙娘">
+                  <div class="roster-name">白龙娘</div>
+                  <div class="roster-desc">激进堵截</div>
+                </div>
+                <div class="roster-item" style="--accent:#f08c42">
+                  <img src="assets/orange_head.png" alt="克克">
+                  <div class="roster-name">克克</div>
+                  <div class="roster-desc">贪吃追猪</div>
+                </div>
+                <div class="roster-item" style="--accent:#4d88e8">
+                  <img src="assets/whale_head.png" alt="大肥鱼">
+                  <div class="roster-name">大肥鱼</div>
+                  <div class="roster-desc">嗜睡慢游</div>
+                </div>
+              </div>
+
+              <div class="unlock-hint">10 分 砖块 · 20 分 敌蛇 · 35 分 刺球 · 越往后敌蛇越多</div>
+
+              <button id="start-btn" class="primary-btn cream-btn">开始拉长</button>
+
+              <div class="controls-hint">
+                <span><strong>↑ ↓ ← → / WASD</strong> 转向</span>
+                <span><strong>Space / Shift</strong> 冲刺</span>
+                <span><strong>P / Esc</strong> 暂停</span>
+                <span><strong>M</strong> 静音</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section id="pause-overlay" class="overlay hidden">
+          <div class="overlay-card small-card">
+            <h2>游戏已暂停</h2>
+            <p>按 P / Esc 或点击下方按钮继续</p>
+            <button id="resume-btn" class="primary-btn cream-btn">继续游戏</button>
+          </div>
+        </section>
+
+        <!-- End Overlay -->
+        <section id="end-overlay" class="overlay hidden">
+          <div class="overlay-card end-card">
+            <div class="logo-badge">单人无尽结算</div>
+            <h2>游戏结束</h2>
+            <div id="end-stats"></div>
+            <button id="restart-btn" class="primary-btn cream-btn">再来一局</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Right Column: Vertical stage ladder with live stretching mini 极其猫 -->
+    <aside id="right-panel">
+      <div class="glass-card ladder-card">
+        <div class="ladder-title">阶段标尺</div>
+        <div class="ladder-body">
+          <div class="mini-cat-track">
+            <div id="mini-cat" class="mini-cat">
+              <img class="mini-cat-head" src="assets/player_head.png" alt="">
+              <div id="mini-cat-tube" class="mini-cat-tube"></div>
+              <img class="mini-cat-feet" src="assets/player_feet.png" alt="">
+            </div>
+          </div>
+          <div id="ladder-list" class="ladder-list"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Full-screen KO Stretch Cutscene Overlay -->
+  <div id="cutscene-overlay" class="hidden">
+    <canvas id="cutscene-canvas"></canvas>
+    <button id="cutscene-skip-btn" class="pill-btn cutscene-skip">退出并查看成绩 (ESC)</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/assets_meta.js"></script>
+  <script src="js/voices.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/snake.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/cutscene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -48,8 +48,8 @@ export const navBarConfig: NavBarConfig = {
 			url: "/gallery/",
 		},
 		{
-			name: "CTF",
-			url: "/ctf/",
+			name: "Playground",
+			url: "/playground/",
 		},
 		{
 			name: "留言",
