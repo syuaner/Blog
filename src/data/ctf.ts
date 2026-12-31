@@ -67,4 +67,16 @@ export const ctfChallenges: CtfChallenge[] = [
 		status: "ready",
 		source: "idea来源：UESTC CNSS-moder",
 	},
+	{
+		id: "magic-calculator",
+		title: "Magic Calculator",
+		category: "Web",
+		difficulty: "Medium",
+		description:
+			"只能输入数字和符号的魔法计算器！内置八进制转义小助手与词法调试面板，体验 Jinja2 SSTI 模板注入、中括号替代点号与八进制绕过无字母结界。",
+		tags: ["Jinja2", "SSTI", "八进制绕过"],
+		url: "/ctf/magic-calculator/",
+		status: "ready",
+		source: "idea来源：UESTC CNSS-moder",
+	},
 ];
