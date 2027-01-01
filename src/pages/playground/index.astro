@@ -1,4 +1,5 @@
 ---
+import PlaygroundCatCrawler from "@components/PlaygroundCatCrawler.svelte";
 import { Icon } from "astro-icon/components";
 import { type CtfDifficulty, ctfChallenges } from "../../data/ctf";
 import { miniGames } from "../../data/games";
@@ -216,4 +217,5 @@ const difficultyClass: Record<CtfDifficulty, string> = {
 			</section>
 		</div>
 	</div>
+	<PlaygroundCatCrawler client:only="svelte" />
 </MainGridLayout>

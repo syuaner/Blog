@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>贪星猫娘的星诡 · 星之酒馆</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <!-- Layer 1: Background -->
+      <div id="bg-layer">
+        <img id="bg-img" src="assets/sprites/bg_bar.webp" alt="星之酒馆背景" />
+        <div class="bg-vignette"></div>
+      </div>
+
+      <!-- Layer 2: Character sprite (2 layers for cross-fade) -->
+      <div id="fam-layer">
+        <img id="fam-sprite-a" class="fam-sprite active" src="assets/sprites/fam_bow.webp" alt="极其猫" />
+        <img id="fam-sprite-b" class="fam-sprite" src="assets/sprites/fam_idle.webp" alt="极其猫" />
+      </div>
+
+      <!-- Layer 3: CSS Bar Counter (top edge ~62% height) -->
+      <div id="bar-counter">
+        <div class="bar-rim"></div>
+        <div class="bar-surface"></div>
+      </div>
+
+      <!-- Layer 4: Dialogue Bubble & Composition & Stars on table -->
+      <div id="dialogue-box" class="glass-panel">
+        <span class="dialogue-name">极其猫</span>
+        <p id="dialogue-text">欢迎光临星之酒馆喵~ 要不要和我赌几颗星星？</p>
+      </div>
+
+      <div id="left-info-stack">
+        <div id="composition-bar" class="glass-panel hidden">
+          <span class="comp-label">本轮构成</span>
+          <div id="comp-pills"></div>
+          <div id="round-flags"></div>
+        </div>
+        <div id="special-rule-pill" class="glass-panel hidden" title="点击查看特殊规则详情"></div>
+      </div>
+
+      <div id="table-area">
+        <div id="star-row"></div>
+        <div id="action-bar">
+          <button id="btn-eat-confirm" class="btn-primary hidden">吃掉它！</button>
+          <button id="btn-cancel-target" class="btn-secondary hidden">取消选择 (Esc)</button>
+          <div id="target-hint" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- Floating delta effects layer -->
+      <div id="fx-layer"></div>
+
+      <!-- Card Cut-in Overlay -->
+      <div id="card-cutin" class="hidden">
+        <div class="cutin-card">
+          <div id="cutin-icon" class="cutin-icon"></div>
+          <div id="cutin-name" class="cutin-name"></div>
+          <div id="cutin-desc" class="cutin-desc"></div>
+        </div>
+      </div>
+
+      <!-- Newly Drawn Card Showcase (before discard choice) -->
+      <div id="draw-showcase" class="hidden">
+        <div class="draw-showcase-box glass-panel">
+          <div class="draw-showcase-tag">NEW CARD DRAWN · 摸到新牌</div>
+          <div id="draw-showcase-cards" class="draw-showcase-cards"></div>
+          <div class="draw-showcase-sub">手牌已超出上限，接下来请决定保留或弃置（可直接弃新牌）</div>
+        </div>
+      </div>
+
+      <!-- Settlement Cut-in Banner (plays before Settle Modal / Ending) -->
+      <div id="settle-banner" class="hidden">
+        <div class="settle-flash"></div>
+        <div class="settle-ribbon">
+          <div id="settle-banner-en" class="settle-banner-en">VICTORY</div>
+          <div id="settle-banner-zh" class="settle-banner-zh">对决胜利</div>
+          <div id="settle-banner-sub" class="settle-banner-sub"></div>
+        </div>
+      </div>
+
+      <!-- Layer 5: HUD -->
+      <div id="hud-layer">
+        <!-- Top Left: Fam Meter -->
+        <div id="fam-hud" class="glass-panel hud-meter-box hidden">
+          <div class="meter-header">
+            <span class="meter-who">极其猫 · <span class="meter-label-text">星醉度</span></span>
+            <span id="fam-meter-num" class="meter-num">0 / 16</span>
+          </div>
+          <div class="meter-track fam-track">
+            <div id="fam-bar-fill" class="meter-fill fam-fill"></div>
+            <div id="fam-limit-marker" class="limit-marker" title="上限"></div>
+            <div id="fam-overdrunk-zone" class="overdrunk-zone" title="超醉区（触发结局一）">
+              <span>超醉区 +10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Center: Duel / Round pill -->
+        <div id="round-pill" class="glass-panel hidden">第 1 场 · 第 1 轮</div>
+
+        <!-- Top Right: Utility controls -->
+        <div id="top-controls">
+          <button id="btn-rules" class="pill-btn" title="查看规则">规则</button>
+          <button id="btn-log-toggle" class="pill-btn hidden" title="展开/收起记录">记录</button>
+          <button id="btn-mute" class="pill-btn" title="静音切换 (M)">音效: 开</button>
+        </div>
+
+        <!-- Bottom Left: Player Meter + Lives -->
+        <div id="player-hud" class="glass-panel hud-meter-box hidden">
+          <div class="meter-header">
+            <span class="meter-who">你 · <span class="meter-label-text">星醉度</span></span>
+            <span id="player-meter-num" class="meter-num">0 / 20</span>
+          </div>
+          <div class="meter-track player-track">
+            <div id="player-bar-fill" class="meter-fill player-fill"></div>
+          </div>
+          <div class="lives-row">
+            <span class="lives-label">残机蜡烛</span>
+            <div id="lives-candles"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Right / Center-Right: Hand Cards -->
+        <div id="hand-tray" class="hidden"></div>
+
+        <!-- Collapsible Log Drawer -->
+        <div id="log-drawer" class="glass-panel hidden">
+          <div class="log-header">
+            <span>对局记录</span>
+            <button id="btn-log-close" class="mini-btn">×</button>
+          </div>
+          <ul id="log-list"></ul>
+        </div>
+      </div>
+
+      <!-- Title Overlay -->
+      <div id="title-screen">
+        <div class="title-card glass-panel">
+          <div class="title-badge">STAR TAVERN ROULETTE</div>
+          <h1 id="game-title">贪星猫娘的星诡</h1>
+          <p class="title-sub">与极其猫的精简版恶魔轮盘对决 · 吃下 Gemini 四角星</p>
+          <div class="title-buttons">
+            <button id="btn-start" class="btn-primary btn-lg">开始对决</button>
+            <button id="btn-title-rules" class="btn-secondary btn-lg">玩法规则</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules Modal -->
+      <div id="rules-modal" class="modal-backdrop hidden">
+        <div class="modal-box glass-panel">
+          <h2>玩法规则</h2>
+          <ul id="rules-list"></ul>
+          <div class="rules-stars-legend">
+            <span class="legend-chip c-carbon">Carbon +9</span>
+            <span class="legend-chip c-neon">Neon +5</span>
+            <span class="legend-chip c-helium">Helium +1</span>
+            <span class="legend-chip c-hydrogen">Hydrogen −3</span>
+          </div>
+          <button id="btn-rules-close" class="btn-primary">明白了！</button>
+        </div>
+      </div>
+
+      <!-- Special Rule Modal (manual confirm) -->
+      <div id="special-rule-modal" class="modal-backdrop hidden">
+        <div class="modal-box glass-panel special-rule-modal-box">
+          <div class="ending-tag">SPECIAL RULE · 特殊规则</div>
+          <h2 id="special-rule-modal-title">【特殊规则】</h2>
+          <p id="special-rule-modal-desc" class="special-rule-modal-desc"></p>
+          <button id="btn-special-rule-confirm" class="btn-primary btn-lg">明白了，开始本场对决！</button>
+        </div>
+      </div>
+
+      <!-- Settle Modal (Win / Lose / Draw) -->
+      <div id="settle-modal" class="modal-backdrop hidden">
+        <div class="modal-box glass-panel">
+          <h2 id="settle-title">对决胜利</h2>
+          <p id="settle-desc"></p>
+          <div id="settle-stats" class="settle-stats"></div>
+          <button id="btn-settle-continue" class="btn-primary btn-lg">继续</button>
+        </div>
+      </div>
+
+      <!-- Ending 1 Full CG Overlay -->
+      <div id="ending1-screen" class="full-overlay hidden">
+        <img id="ending1-cg" src="assets/sprites/cg_ending1.webp" alt="结局一 · 星满溢出" />
+        <div class="ending-vignette"></div>
+        <div class="ending-content glass-panel">
+          <div class="ending-tag">ENDING 01</div>
+          <h2 id="ending1-title">结局一 · 星满溢出</h2>
+          <div id="ending1-epilogue"></div>
+          <button id="btn-ending1-restart" class="btn-primary btn-lg">再来一次</button>
+        </div>
+      </div>
+
+      <!-- Ending 2 Overlay (Stars Eaten Out at Duel 25) -->
+      <div id="ending2-screen" class="full-overlay hidden">
+        <img class="ending2-bg" src="assets/sprites/bg_bar.webp" alt="空荡荡的星之酒馆" />
+        <img class="ending2-cat" src="assets/sprites/fam_drunk.webp" alt="头晕的极其猫" />
+        <div class="ending-vignette"></div>
+        <div class="ending-content glass-panel">
+          <div class="ending-tag ending2-tag">ENDING 02</div>
+          <h2 id="ending2-title">结局二 · 星星被吃完了</h2>
+          <p id="ending2-quote" class="ending2-quote"></p>
+          <div id="ending2-epilogue"></div>
+          <button id="btn-ending2-restart" class="btn-primary btn-lg">再来一次</button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-screen" class="full-overlay hidden">
+        <div class="gameover-box glass-panel">
+          <div class="ending-tag gameover-tag">GAME OVER</div>
+          <h2 id="gameover-title">星海沉沦</h2>
+          <p id="gameover-desc"></p>
+          <button id="btn-gameover-restart" class="btn-primary btn-lg">重新挑战</button>
+        </div>
+      </div>
+
+      <!-- Debug Panel (?debug=1) -->
+      <div id="debug-panel" class="glass-panel hidden">
+        <div class="debug-title">DEBUG PANEL</div>
+        <div id="debug-cards" class="debug-row"></div>
+        <div class="debug-row">
+          <label>极其猫星醉度: <input id="debug-fam-val" type="number" value="20" min="0" max="99" /></label>
+          <button id="debug-set-fam" class="mini-btn">设置</button>
+        </div>
+        <div class="debug-row">
+          <button id="debug-ending1" class="mini-btn btn-accent">触发结局一</button>
+          <button id="debug-ending2" class="mini-btn btn-accent">触发结局二</button>
+          <button id="debug-gameover" class="mini-btn btn-danger">触发失败</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

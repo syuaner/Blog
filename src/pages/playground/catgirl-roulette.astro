@@ -1,0 +1,62 @@
+---
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout
+	title="贪星猫娘的星诡 · 星之酒馆"
+	description="与极其猫的隐藏恶魔轮盘对决"
+>
+	<meta slot="head" name="robots" content="noindex, nofollow" />
+	<div
+		data-pagefind-ignore
+		class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32"
+	>
+		<div class="card-base z-10 px-4 sm:px-6 py-5 relative w-full space-y-4">
+			<!-- 顶部标题与操作栏 -->
+			<div class="flex flex-wrap items-center justify-between gap-3">
+				<div class="flex items-center gap-2.5">
+					<a
+						href="/playground/"
+						class="btn-plain rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-medium inline-flex items-center gap-1"
+					>
+						<Icon name="material-symbols:arrow-back-rounded" class="text-base" />
+						<span>Playground</span>
+					</a>
+					<h1 class="text-lg sm:text-xl font-bold text-black/90 dark:text-white/90">
+						贪星猫娘的星诡 · 星之酒馆
+					</h1>
+				</div>
+
+				<div class="flex items-center gap-2">
+					<a
+						href="/games/catgirl-roulette/index.html"
+						target="_blank"
+						rel="noopener noreferrer"
+						data-no-swup
+						class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-white hover:opacity-90 active:scale-95 transition"
+					>
+						<Icon name="material-symbols:open-in-full-rounded" class="text-base" />
+						<span>全屏畅玩</span>
+					</a>
+				</div>
+			</div>
+
+			<!-- 游戏画布容器 -->
+			<div class="w-full rounded-xl overflow-hidden border border-black/10 dark:border-white/15 bg-black/5 dark:bg-black/30 shadow-inner">
+				<iframe
+					src="/games/catgirl-roulette/index.html"
+					title="贪星猫娘的星诡 · 星之酒馆"
+					class="w-full h-[78vh] min-h-[580px] block border-0"
+					allowfullscreen
+				></iframe>
+			</div>
+
+			<!-- 操作提示 -->
+			<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-black/55 dark:text-white/55 px-1">
+				<span>与极其猫在星之酒馆展开恶魔轮盘对决 · 鼠标点击选星与出牌，<kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono">M</kbd> 静音，<kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 font-mono">Esc</kbd> 取消选择</span>
+				<span>建议点击右上角「全屏畅玩」获得最佳观感～</span>
+			</div>
+		</div>
+	</div>
+</MainGridLayout>

@@ -101,7 +101,9 @@ export default defineConfig({
 		}),
         svelte(),
 		sitemap({
-			filter: (page) => !page.includes("/fucalos-starlight"),
+			filter: (page) =>
+				!page.includes("/fucalos-starlight") &&
+				!page.includes("/playground/catgirl-roulette"),
 		}),
 	],
 	markdown: {
